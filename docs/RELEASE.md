@@ -33,3 +33,10 @@ The 25-course academic crosswalk is recorded in [CURRICULUM-MAP.md](CURRICULUM-M
 - 74 draft lessons, 300 original draft MCQs, 300 question-derived draft flashcards and 74 concept maps.
 - All planned lesson slots in basic Anatomy and Physiology plus Nursing Management, Education, Research, Biostatistics, Informatics and Professional English are authored as draft material.
 - 191 editorial topics remain upcoming. Targets for question bank, reviewed illustrations, flashcards and clinical approval still remain unmet.
+
+## 101-lesson milestone
+- Published draft content: 101 lessons, 408 original draft MCQs, 408 question-derived draft flashcards, 101 concept diagrams.
+- 13 of the 28 editorial study modules now reach the planned lesson allocation: five basic medical science subjects; Infection Prevention and Control; Forensic Nursing/Laws/Ethics; and six professional subjects.
+- Remaining roadmap has 164 upcoming lessons. These are not counted as published.
+- 20 fixed draft mixed practice forms remain functional. They are not independently approved mock exams.
+- Structured release manifest and verification register distinguish actual human review, official evidence and draft counts.

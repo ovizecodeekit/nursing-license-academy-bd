@@ -10,3 +10,5 @@ For each lesson/question merge that declares an approved status, retain a review
 - Reviewer decision and corrections, followed by a re-review where needed.
 
 Clinical reference-values and drug-reference pages remain unavailable until appropriate approval. Official examination settings require a current BNMC notice, distinct from academic exam marks. Do not use an AI-generated name or date to simulate approval.
+
+The structured governance records are in `data/release-manifest.ts`, deliberately empty until evidence exists. The dedicated release test checks approved, reviewed lessons and original questions separately from draft counts, and also checks reviewed flashcards, medical illustrations, approved mocks and official verification records. See [verification register](VERIFICATION-REGISTER.md).
