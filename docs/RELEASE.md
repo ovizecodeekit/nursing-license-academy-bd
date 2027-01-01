@@ -13,3 +13,9 @@ Source: BNMC revised BSc Nursing curriculum dated 18 July 2023. This has been lo
 Drafts must be clearly marked and not counted as approved. Preview pages are noindex via robots.txt until official release.
 
 The 25-course academic crosswalk is recorded in [CURRICULUM-MAP.md](CURRICULUM-MAP.md); final lesson-level mapping and current edition applicability are open. Architecture amendment: no accounts, cloud datastore, protected admin or server exam integrity. Local storage and reviewed source changes in GitHub are the selected workflow.
+
+## Preview milestone status
+- 28 draft lessons, 116 distinct original draft MCQs, 116 question-derived study flashcards, 28 conceptual diagrams; every planned study module has an introductory lesson.
+- Initial software preview passed lint, strict TypeScript, 10 unit / data-integrity tests, 4 browser E2E tests and a local production build. First production Vercel build returned READY and the homepage, curriculum, practice and ADPIE lesson returned HTTP 200.
+- No clinical approval, verified previous papers, official licensing rules or complete question/lesson quotas. Production hosting is not equivalent to full educational release; metadata and headers remain noindex.
+- No reviewed anatomical/clinical illustrations yet. Original concept diagrams are draft educational visuals and are tracked separately.
