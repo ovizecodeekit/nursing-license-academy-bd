@@ -20,12 +20,12 @@ export const plannedTopics:Record<string,string[]> = {
  midwifery:["Reproductive anatomy review","Normal pregnancy physiology","Antenatal assessment principles","Maternal nutrition education","Fetal development and observation","Labor assessment and supportive care","Birth and immediate postpartum concepts","Postpartum adaptation and observation","Newborn assessment concepts","Breastfeeding education and support","Respectful maternity care and referral"],
  obstetrics:["Gynecological history and assessment","Menstrual physiology and disorders","Reproductive health education","Antenatal complications overview","Hypertensive pregnancy disorders concepts","Antepartum bleeding concepts","Diabetes in pregnancy concepts","Preterm birth and fetal growth concepts","Labor complications and escalation","Postpartum hemorrhage concepts","Puerperal infection concepts","Gynecological conditions","Family planning and reproductive counseling"],
  community:["Community assessment and prioritization","Social determinants and equity","Health promotion and education","Primary health care concepts","Epidemiological measures of frequency","Study designs in epidemiology","Transmission and outbreak investigation","Screening principles","Maternal and child community health","Environmental and occupational health","Community programme evaluation"],
- management:["Leadership styles and team coordination","Staffing and workload concepts","Delegation and accountability","Quality improvement and patient safety","Conflict resolution and resource management"],
- education:["Learning theories and adult education","Lesson planning and learning activities","Assessment and feedback in education","Clinical teaching and simulation"],
- research:["Research questions and literature review","Qualitative versus quantitative research","Variables and measurement","Research ethics and informed participation","Study design, validity and reliability"],
- biostatistics:["Measures of variation","Probability and distributions","Confidence intervals and hypothesis testing","Interpreting tables, graphs and health statistics"],
- informatics:["Electronic records and data quality","Clinical decision support and information literacy","Digital health and ethical data governance"],
- english:["Professional reading and vocabulary","Written documentation and structured reporting","Advanced English: evidence discussion and presentations"],
+ management:[],
+ education:[],
+ research:[],
+ biostatistics:[],
+ informatics:[],
+ english:[],
  "clinical-scenarios":["Prioritization and competing needs","Communication and safety scenarios","Medication and documentation scenarios","Mixed maternal, pediatric and community scenarios"],
  revision:["Basic science retrieval practice","Nursing foundations rapid recall","Medical-surgical concept review","Maternal and child health review","Professional and community nursing review","Error log and spaced repetition","Mixed-topic examination strategies"]
 };

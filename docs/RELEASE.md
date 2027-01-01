@@ -28,3 +28,8 @@ The 25-course academic crosswalk is recorded in [CURRICULUM-MAP.md](CURRICULUM-M
 - Local progress can be exported and restored using a structurally validated JSON backup without registration; unsupported or malformed files are rejected.
 - BNMC source register distinguishes the 2023 curriculum, the 2024 pre-print posted in 2025, and historical examination notices. Current exam settings and final current curriculum are unresolved.
 - Full release check must remain failing until completed source verification, qualified review, and all target counts are met.
+
+## Professional nursing milestone
+- 74 draft lessons, 300 original draft MCQs, 300 question-derived draft flashcards and 74 concept maps.
+- All planned lesson slots in basic Anatomy and Physiology plus Nursing Management, Education, Research, Biostatistics, Informatics and Professional English are authored as draft material.
+- 191 editorial topics remain upcoming. Targets for question bank, reviewed illustrations, flashcards and clinical approval still remain unmet.
