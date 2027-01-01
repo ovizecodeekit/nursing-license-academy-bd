@@ -49,7 +49,7 @@ test("mock survives reload and expiration submits once",async({page})=>{
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("nursing-academy:v1")!).session);
  await page.reload();
  await expect(page.getByRole("radio").first()).toHaveAttribute("aria-checked","true");
- await page.evaluate((id)=>{const key="nursing-academy:v1";const p=JSON.parse(localStorage.getItem(key)!);if(p.session.id===id){p.session.expiresAt=Date.now()-1000;localStorage.setItem(key,JSON.stringify(p))}},saved.id);
+ await page.evaluate((id)=>{const key="nursing-academy:v1";const p=JSON.parse(localStorage.getItem(key)!);if(p.session.id===id){p.session.startedAt=Date.now()-121000;p.session.expiresAt=Date.now()-1000;localStorage.setItem(key,JSON.stringify(p))}},saved.id);
  await page.reload();
  await expect(page.getByRole("heading",{name:"Session results"})).toBeVisible();
  await page.goto("/history/");
@@ -73,4 +73,33 @@ test("planner and theme persist, mobile nav fits",async({page})=>{
  await page.reload();
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
+
+test("local backup restores progress and rejects malformed data without changing it",async({page})=>{
+ await page.goto("/learn/fundamentals-1/nursing-process/");
+ await page.getByRole("button",{name:"Mark complete"}).click();
+ const backup=await page.evaluate(()=>localStorage.getItem("nursing-academy:v1")!);
+ await page.goto("/settings/");
+ await page.getByRole("button",{name:"Reset local progress"}).click();
+ await page.getByRole("button",{name:"Reset everything"}).click();
+ await page.getByLabel("Restore local progress").setInputFiles({name:"progress.json",mimeType:"application/json",buffer:Buffer.from(backup)});
+ await page.getByRole("button",{name:"Restore backup"}).click();
+ await expect(page.getByRole("status")).toHaveText("Backup restored successfully.");
+ await page.getByLabel("Restore local progress").setInputFiles({name:"bad.json",mimeType:"application/json",buffer:Buffer.from('{"version":1}')});
+ await page.getByRole("button",{name:"Restore backup"}).click();
+ await expect(page.getByRole("status")).toContainText("Invalid or incompatible backup.");
+ await page.goto("/learn/fundamentals-1/nursing-process/");
+ await expect(page.getByRole("button",{name:"Completed",exact:true})).toBeVisible();
+});
+
+test("fixed draft form starts 100 questions and persists after refresh",async({page})=>{
+ await page.goto("/mock-exams/");
+ await page.getByRole("button",{name:"Mixed practice form 01 · 100 questions"}).click();
+ await expect(page.getByText("1 of 100",{exact:true})).toBeVisible();
+ await expect(page.locator(".timer")).toBeVisible();
+ const ids=await page.evaluate(()=>JSON.parse(localStorage.getItem("nursing-academy:v1")!).session.questionIds as string[]);
+ expect(new Set(ids).size).toBe(100);
+ const prompt=await page.locator(".question-panel h2").innerText();
+ await page.reload();
+ await expect(page.locator(".question-panel h2")).toHaveText(prompt);
 });

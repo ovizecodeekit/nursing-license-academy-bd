@@ -20,9 +20,9 @@ Production output is static in `out/`. Vercel can build the Next.js app using `p
 ## Implemented
 
 - Six-phase subject catalogue, bilingual draft lesson reader, global search, responsive navigation, dark mode, favicon
-- Local lesson completion, bookmarks, quiz and timed mock sessions, history, dashboard, flashcards, plan, preferences and export/reset
-- Static generation for all routes; configurable mock settings; refresh-safe expiry and option ordering
-- Transparent content targets and pending-review pages
+- Local lesson completion, bookmarks, quiz and timed mock sessions, history, dashboard, flashcards, plan, preferences and validated backup export/restore/reset
+- Static generation for all routes; configurable mock settings and 20 fixed draft practice forms; refresh-safe expiry and option ordering
+- Transparent content targets, complete editorial topic roadmap and pending-review pages
 
 ## Not complete
 

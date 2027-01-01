@@ -19,3 +19,12 @@ The 25-course academic crosswalk is recorded in [CURRICULUM-MAP.md](CURRICULUM-M
 - Initial software preview passed lint, strict TypeScript, 10 unit / data-integrity tests, 4 browser E2E tests and a local production build. First production Vercel build returned READY and the homepage, curriculum, practice and ADPIE lesson returned HTTP 200.
 - No clinical approval, verified previous papers, official licensing rules or complete question/lesson quotas. Production hosting is not equivalent to full educational release; metadata and headers remain noindex.
 - No reviewed anatomical/clinical illustrations yet. Original concept diagrams are draft educational visuals and are tracked separately.
+
+
+## Expansion milestone
+- 50 draft lessons (all 12 anatomy and all 12 physiology lesson slots; one introductory lesson for each other study module), 204 original draft MCQs, 204 question-derived draft flashcards, and 50 original concept maps.
+- 215 upcoming lesson titles explicitly cover all remaining editorial slots, not counted as ready content.
+- 20 deterministic, 100-question mixed practice forms, each containing all 25 academic study modules. Questions repeat between forms, and the duration is an illustrative practice choice. These are not reviewed curated mocks.
+- Local progress can be exported and restored using a structurally validated JSON backup without registration; unsupported or malformed files are rejected.
+- BNMC source register distinguishes the 2023 curriculum, the 2024 pre-print posted in 2025, and historical examination notices. Current exam settings and final current curriculum are unresolved.
+- Full release check must remain failing until completed source verification, qualified review, and all target counts are met.
