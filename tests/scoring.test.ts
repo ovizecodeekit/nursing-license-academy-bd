@@ -2,10 +2,12 @@ import {describe,it,expect} from "vitest";
 import {scoreAttempt,remainingSeconds,shuffle,createStudyPlan} from "../lib/scoring";
 import {subjects,target} from "../data/curriculum";
 import {lessons,questions,cards} from "../data/content";
+import {diagrams} from "../data/diagrams";
 describe("content integrity",()=>{
  it("preserves curriculum targets",()=>{expect(target.lessons).toBe(265);expect(target.questions).toBe(4000);expect(new Set(subjects.map(s=>s.id)).size).toBe(subjects.length)});
  it("validates lesson metadata",()=>{expect(new Set(lessons.map(l=>l.id)).size).toBe(lessons.length);for(const l of lessons){expect(subjects.some(s=>s.id===l.subject)).toBe(true);expect(l.references.length).toBeGreaterThan(0);expect(l.sections.every(s=>s.bn&&s.body)).toBe(true);expect(l.status).toBe("draft")}});
  it("has distinct question IDs and stems and valid correct option",()=>{expect(new Set(questions.map(q=>q.id)).size).toBe(questions.length);expect(new Set(questions.map(q=>q.prompt.toLowerCase())).size).toBe(questions.length);for(const q of questions){expect(q.options.length).toBe(4);expect(q.correct).toBeGreaterThanOrEqual(0);expect(q.correct).toBeLessThan(4);expect(lessons.some(l=>l.id===q.lesson&&l.subject===q.subject)).toBe(true);expect(q.bn.length).toBeGreaterThan(0)}});
+ it("has a draft lesson for every planned module and a concept diagram for each",()=>{expect(subjects.every(s=>lessons.some(l=>l.subject===s.id))).toBe(true);expect(lessons.every(l=>diagrams[l.id]?.nodes.length>=2)).toBe(true)});
  it("has unique cards",()=>expect(new Set(cards.map(c=>c.id)).size).toBe(cards.length));
 });
 describe("exam engine",()=>{
