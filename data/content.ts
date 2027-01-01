@@ -1,3 +1,4 @@
+import {scienceLessons,scienceQuestions} from "./science-expansion";
 import {specialtyLessons,specialtyQuestions} from "./specialty-lessons";
 import {clinicalLessons,clinicalQuestions} from "./clinical-lessons";
 import {foundationLessons,foundationQuestions} from "./foundation-lessons";
@@ -8,7 +9,7 @@ export type Card = {id:string;lesson:string;front:string;back:string;bn:string};
 const source = {title:"Open RN Nursing Fundamentals, 2nd edition — Nursing Process",url:"https://www.ncbi.nlm.nih.gov/sites/books/NBK610818/"};
 const researchSource = {title:"OpenStax Introductory Statistics 2e — Sampling and Data",url:"https://openstax.org/books/introductory-statistics-2e/pages/1-introduction"};
 const bioSource={title:"OpenStax Anatomy and Physiology 2e — Anatomical Terminology",url:"https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology"};
-export const lessons:Lesson[]=[...foundationLessons,...clinicalLessons,...specialtyLessons,
+export const lessons:Lesson[]=[...foundationLessons,...clinicalLessons,...specialtyLessons,...scienceLessons,
  {id:"nursing-process",subject:"fundamentals-1",title:"The nursing process (ADPIE)",bn:"নার্সিং প্রক্রিয়া",minutes:8,summary:"Learn the five stages of the nursing process and how they relate to patient-centered reasoning.",objectives:["Recall the five stages of ADPIE.","Distinguish assessment, diagnosis, planning, implementation and evaluation.","Apply the sequence to a fictional classroom example."],sections:[
  {heading:"What is the nursing process?",body:"The nursing process is an organized, iterative framework for nursing reasoning. ADPIE is a common mnemonic for Assessment, Diagnosis, Planning, Implementation and Evaluation. The steps are related rather than isolated; new information can require a return to an earlier stage.",bn:"নার্সিং প্রক্রিয়া হলো রোগীকেন্দ্রিক সিদ্ধান্ত গ্রহণের একটি ধারাবাহিক পদ্ধতি। ADPIE পাঁচটি ধাপ মনে রাখতে সাহায্য করে: তথ্য সংগ্রহ, নার্সিং সমস্যা নির্ধারণ, পরিকল্পনা, বাস্তবায়ন ও মূল্যায়ন। নতুন তথ্য পাওয়া গেলে আগের ধাপে ফিরে যেতে হয়।"},
  {heading:"Assessment and diagnosis",body:"Assessment gathers information from the person, observation, records and other appropriate sources. Subjective information describes what a person reports; objective information is observed or measured. Nursing diagnosis identifies a nursing-relevant response or need, rather than naming a medical disease.",bn:"Assessment-এ রোগীর বলা তথ্য (subjective) এবং পর্যবেক্ষণ বা পরিমাপ (objective) সংগ্রহ করা হয়। Nursing diagnosis রোগীর নার্সিং-সম্পর্কিত চাহিদা বা সমস্যাকে চিহ্নিত করে; এটি চিকিৎসকের রোগ নির্ণয়ের সমার্থক নয়।"},
@@ -53,6 +54,6 @@ const bank: [string,string,string[],number,string,string,"easy"|"medium"|"hard"]
  ["sampling-and-bias","Random sampling and random assignment are:",["Identical","Different concepts","Both always impossible","Only data summaries"],1,"Sampling selects participants; assignment allocates groups.","Sampling নির্বাচন, assignment দল বরাদ্দ।","medium"],
  ["sampling-and-bias","A survey of only evening class attendees may miss whom?",["People who cannot attend the evening class","Everyone in the sample","Only the survey form","No one by definition"],0,"People excluded by recruitment may differ systematically.","সন্ধ্যার ক্লাসে যেতে না পারা শিক্ষার্থীরা বাদ পড়তে পারে।","medium"]
 ];
-export const questions:Question[]=[...foundationQuestions,...clinicalQuestions,...specialtyQuestions,...bank.map(([lesson,prompt,options,correct,explanation,bn,difficulty],i)=>({id:"q"+(i+1),lesson,subject:lessons.find(x=>x.id===lesson)!.subject,prompt,options,correct,explanation,bn,difficulty,source:"original",status:"draft"} as Question))];
+export const questions:Question[]=[...foundationQuestions,...clinicalQuestions,...specialtyQuestions,...scienceQuestions,...bank.map(([lesson,prompt,options,correct,explanation,bn,difficulty],i)=>({id:"q"+(i+1),lesson,subject:lessons.find(x=>x.id===lesson)!.subject,prompt,options,correct,explanation,bn,difficulty,source:"original",status:"draft"} as Question))];
 export const cards:Card[]=questions.map(q=>({id:q.id+"-card",lesson:q.lesson,front:q.prompt,back:q.options[q.correct]+" — "+q.explanation,bn:q.bn}));
 export const getLesson=(subject:string,id:string)=>lessons.find(l=>l.subject===subject&&l.id===id);

@@ -18,3 +18,4 @@ describe("exam engine",()=>{
  it("shuffles without mutating original",()=>{const x=[1,2,3,4];const y=shuffle(x,()=>0);expect(x).toEqual([1,2,3,4]);expect([...y].sort()).toEqual(x);expect(y).not.toEqual(x)});
  it("creates a rotating and bounded study plan",()=>{const plan=createStudyPlan(3,2,["a","b"]);expect(plan.map(d=>d.topic)).toEqual(["a","b","a"]);expect(plan[0].learning+plan[0].practice+plan[0].mock+plan[0].revision).toBe(120);expect(()=>createStudyPlan(0,2,["a"])).toThrow()});
 });
+

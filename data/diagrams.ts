@@ -1,5 +1,6 @@
+import {scienceDiagrams} from "./science-expansion";
 export type ConceptDiagram={title:string;style:"flow"|"compare"|"group";nodes:[string,string][];caption:string};
-export const diagrams:Record<string,ConceptDiagram>={
+export const diagrams:Record<string,ConceptDiagram>={...scienceDiagrams,
  "nursing-process":{title:"The five-step nursing process",style:"flow",nodes:[["A","Assessment"],["D","Diagnosis"],["P","Planning"],["I","Implementation"],["E","Evaluation"]],caption:"Evaluation can lead back to reassessment."},
  "anatomical-language":{title:"Three anatomical planes",style:"compare",nodes:[["Sagittal","Left / right portions"],["Frontal","Front / back portions"],["Transverse","Upper / lower portions"]],caption:"A plane is an imaginary reference surface."},
  "describing-data":{title:"Measures of center",style:"compare",nodes:[["Mean","Sum ÷ count"],["Median","Middle sorted value"],["Mode","Most frequent value"]],caption:"Each describes a different aspect of a dataset."},
